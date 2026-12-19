@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Stash</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { width: 360px; padding: 12px; }
+    h1 { font-size: 15px; margin: 0; }
+    section { margin-top: 12px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .actions .wide { grid-column: span 2; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; }
+    .check { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); }
+    #recent { display: flex; flex-direction: column; gap: 4px; }
+    .session { padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+    .session .name { font-weight: 600; }
+    .empty { color: var(--muted); padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <h1 class="grow">Tab Stash</h1>
+    <button id="open-manager" class="ghost">Open manager ↗</button>
+  </div>
+
+  <section>
+    <input id="name" type="text" placeholder="Session name (optional)">
+    <div class="actions">
+      <button id="save-window" class="primary">Save this window</button>
+      <button id="save-all">Save all windows</button>
+      <button id="quick-save" class="wide">★ Quick-save current tab</button>
+    </div>
+    <label class="check"><input id="close-after" type="checkbox"> Close the tabs after saving</label>
+  </section>
+
+  <section>
+    <div class="label">Recent sessions</div>
+    <div id="recent"></div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
